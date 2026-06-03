@@ -1,4 +1,11 @@
 <Solution>
+  <Folder Name="/Database/">
+    <File Path="C:/Users/An/OneDrive/Documents/script.ipynb" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="Application/Application.csproj" />
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Infrastructure/Infrastructure.csproj" />
