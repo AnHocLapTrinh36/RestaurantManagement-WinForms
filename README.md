@@ -1,58 +1,102 @@
-﻿# Quản lí quán ăn
-## Mô tả 
-Đây là dự án quản lí quán ăn nhỏ 
-## Công nghệ 
-- C#
-- .NET Framework
-- Windows Forms
-- Microsoft SQL Server
- ## Chức năng chính 
--Đăng Nhập
--Đổi mật khẩu
--Phân quyền: Admin và nhân viên
--Quản lý profile
--Đổi mật khẩu
-****Đối với nhân viên
--Order món(Thêm xóa món)
--Tìm kiếm món ăn thức uống
--Tìm kiếm theo chế độ lọc: tăng dần, sắp xếp
--Nhân viên sau khi order món sẽ chuyển món sang nhà bếp
-- Khi chế biến sẽ trừ nguyên liệu theo công thức 
--Nhà bếp hoàn thành món và đưa cho khách hàng
--Tính tiền bàn ăn
--In hóa đơn bán hàng ra file
--Chuyển bàn
--Quản lý tình trạng bàn
--Khi món hết sẽ thông báo nhập thêm nguyên liệu mới
-****Đối với admin
+﻿# Quản lý quán ăn
 
--Admin sẽ có đủ các chức năng của nhân viên và có thêm một số chức năng sau đây:
--Thêm xóa sửa tìm kiếm món ăn
--Thêm, tìm kiếm nguyên liệu vào món ăn
--Lịch sử hóa đơn
--Tìm kiếm hóa đơn
--Kiểm tra nguyên liệu khi sắp hết
-_Tạo công thức cho món ăn 
--Nhập thêm nguyên liệu
--danh sách nhân viên
--Sửa nhân viên, chấm công giờ làm cho nhân viên (chưa có tính lương)
--Thống kê biểu đò theo tháng
--In hóa đơn, Xuất hóa đơn
--Danh sách hóa đơn
--In ra File danh sách cần nhập thêm khi đã gần hết số lượng
--xuất file excel bảng chấm công
+## Mô tả
 
-##  Hướng dẫn chạy dự án trên máy cục bộ:
+Hệ thống quản lý quán ăn được xây dựng bằng Windows Forms và SQL Server, hỗ trợ quản lý món ăn, đơn hàng, nguyên liệu, nhân viên và hóa đơn.
 
-1. **Cài đặt Database:**
-   - Mở SQL Server Management Studio.
-   - Mở và chạy (Execute) file script tại đường dẫn: `Database/QuanLyQuanAn2.sql`.
+## Công nghệ sử dụng
 
-2. **Cấu hình Chuỗi kết nối:**
-   - Mở dự án bằng Visual Studio.
-   - Tìm đến file  `appsettings.json` trong thư mục `UI`.
-   - Thay đổi giá trị `Data Source` thành tên SQL Server trên máy của bạn.
+* C#
+* .NET Framework
+* Windows Forms
+* Microsoft SQL Server
+* Entity Framework Core
 
-3. **Chạy ứng dụng:**
-   - Click chuột phải vào project `UI` -> Chọn `Set as Startup Project`.
-   - Nhấn `F5` để biên dịch và chạy chương trình.
+## Chức năng chính
+
+### Chức năng chung
+
+* Đăng nhập
+* Đổi mật khẩu
+* Quản lý thông tin cá nhân
+* Phân quyền người dùng (Admin và Nhân viên)
+
+### Đối với nhân viên
+
+* Order món ăn
+* Thêm / xóa món trong đơn hàng
+* Tìm kiếm món ăn, thức uống
+* Sắp xếp danh sách món ăn
+* Chuyển món sang nhà bếp để chế biến
+* Tự động trừ nguyên liệu theo công thức món ăn
+* Quản lý trạng thái bàn ăn
+* Chuyển bàn
+* Thanh toán hóa đơn
+* In hóa đơn ra file
+* Thông báo khi nguyên liệu sắp hết
+
+### Đối với Admin
+
+Bao gồm toàn bộ chức năng của nhân viên và thêm:
+
+* Quản lý món ăn (thêm, sửa, xóa, tìm kiếm)
+* Quản lý nguyên liệu
+* Xây dựng công thức món ăn
+* Nhập thêm nguyên liệu
+* Kiểm tra nguyên liệu sắp hết
+* Quản lý nhân viên
+* Chấm công nhân viên
+* Xem lịch sử hóa đơn
+* Tìm kiếm hóa đơn
+* Thống kê doanh thu theo tháng bằng biểu đồ
+* Xuất danh sách hóa đơn
+* Xuất danh sách nguyên liệu cần nhập
+* Xuất bảng chấm công ra Excel
+
+## Hướng dẫn chạy dự án trên máy cục bộ
+
+### Cách 1: Tạo Database bằng Entity Framework (Code First)
+
+1. Mở file cấu hình và cập nhật tên database mong muốn.
+
+2. Mở Visual Studio:
+
+   Tools → NuGet Package Manager → Package Manager Console
+
+3. Chọn project:
+
+   Infrastructure
+
+4. Chạy lệnh:
+Update-Database
+
+### Lỗi thường gặp
+Nếu gặp lỗi liên quan đến package `Newtonsoft.Json`:
+1. Vào:
+   Tools → NuGet Package Manager → Manage NuGet Packages for Solution
+2. Chọn tab:
+   Updates
+3. Cập nhật toàn bộ package.
+
+---
+### Cách 2: Tạo Database bằng file SQL
+1. Mở SQL Server Management Studio (SSMS).
+2. Mở file:
+Database/script.sql
+3. Thực thi toàn bộ script bằng nút Execute hoặc phím F5.
+4. Kiểm tra database:
+QuanLyQuanAn2
+đã được tạo thành công.
+5. Cập nhật chuỗi kết nối trong file cấu hình: ở UI/appsettings.json
+
+"ConnectionStrings": {
+  "DefaultConnection": "Server=.;Database=QuanLyQuanAn2;Trusted_Connection=True;"
+}
+
+### Chạy ứng dụng
+1. Click chuột phải vào project `UI`.
+2. Chọn:
+Set as Startup Project
+3. Nhấn:
+F5
+để biên dịch và chạy chương trình.
